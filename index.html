@@ -1,51 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Komando Bokete</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Entrada a la app del club de espeleología Komando Bokete.">
+<title>Socios · Komando Bokete</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1c1917">
-<link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1eyJjNmcHrm3ZxEBxrWmmNbLIXJNUwcst=s180">
-<link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1eyJjNmcHrm3ZxEBxrWmmNbLIXJNUwcst=s180">
-<style>
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;min-height:100dvh;background:#1c1917;color:#fafaf9;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 20px}
-main{width:100%;max-width:400px}
-img{display:block;width:104px;height:104px;margin:0 auto 14px;border-radius:22px}
-h1{font-size:27px;line-height:1.2;text-align:center;margin:0 0 26px}
-.p{display:block;width:100%;text-align:left;text-decoration:none;color:#1c1917;background:#fafaf9;border-radius:14px;padding:15px 18px;margin:0 0 12px}
-.p b{display:block;font-size:19px}.p span{color:#57534e;font-size:15px}
-.p:hover{background:#fef3c7}
-a:focus-visible,button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
-#yendo{text-align:center}#yendo p{margin:0 0 18px;font-size:19px}
-button{font:inherit;color:#fafaf9;background:none;border:1px solid #a8a29e;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer}
-</style></head><body><main>
-<img src="https://lh3.googleusercontent.com/d/1eyJjNmcHrm3ZxEBxrWmmNbLIXJNUwcst=s360" alt="">
-<h1>Komando Bokete</h1>
-<div id="elige">
-<a class="p" data-q="socio" href="https://komandobokete.github.io/socios/"><b>Soy socio</b><span>Mis datos, salidas, cuevas y material. También si organizas una salida</span></a>
-<a class="p" data-q="junta" href="https://komandobokete.github.io/komandobokete/"><b>Soy de la Junta</b><span>Gestión del club</span></a>
-</div>
-<div id="yendo" hidden><p role="status" id="t"></p><button type="button" id="otra">Entrar de otra forma</button></div>
-</main>
-<script>
-// Recuerda en este aparato por dónde entró cada uno. No guarda ningún dato personal ni la clave.
-// Lleva a las portadas de siempre: la app solo guarda la sesión cuando se abre desde ellas.
-(function(){
-  var K='kb_entrada',N={socio:'la zona de socios',junta:'la app de la Junta'},reloj;
-  var $=function(i){return document.getElementById(i);};
-  function lee(){try{return localStorage.getItem(K);}catch(e){return null;}}
-  function elige(){clearTimeout(reloj);$('yendo').hidden=true;$('elige').hidden=false;}
-  document.querySelectorAll('.p').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.q);}catch(e){}});});
-  $('otra').addEventListener('click',function(){try{localStorage.removeItem(K);}catch(e){}elige();document.querySelector('.p').focus();});
-  function empieza(){
-    var q=lee();if(!Object.prototype.hasOwnProperty.call(N,q||''))return elige();
-    $('t').textContent='Entrando en '+N[q]+'…';$('elige').hidden=true;$('yendo').hidden=false;
-    clearTimeout(reloj);reloj=setTimeout(function(){location.href=document.querySelector('[data-q="'+q+'"]').href;},1800);
-  }
-  // Si vuelve atrás desde la app, se queda en la elección en vez de rebotar.
-  var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
-  window.addEventListener('pageshow',function(e){if(e.persisted)elige();});
-  nav.type==='back_forward'?elige():empieza();
-})();
-</script></body></html>
+<meta http-equiv="refresh" content="0; url=https://komandobokete.github.io/socios/">
+<style>body{margin:0;min-height:100vh;background:#1c1917;color:#fafaf9;font:19px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}a{color:#fbbf24}</style>
+</head><body><p>Entrando en la zona de socios…<br><a href="https://komandobokete.github.io/socios/">Entrar</a></p>
+</body></html>
