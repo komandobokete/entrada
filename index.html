@@ -23,8 +23,7 @@ button{font:inherit;color:#fafaf9;background:none;border:1px solid #a8a29e;borde
 <img src="https://lh3.googleusercontent.com/d/1eyJjNmcHrm3ZxEBxrWmmNbLIXJNUwcst=s360" alt="">
 <h1>Komando Bokete</h1>
 <div id="elige">
-<a class="p" data-q="socio" href="https://komandobokete.github.io/socios/"><b>Soy socio</b><span>Mis datos, salidas, cuevas y material</span></a>
-<a class="p" data-q="organiza" href="https://script.google.com/a/~/macros/s/AKfycbwF3FX9dQ47YCMdkYhQ_r77X5Ixo4udh49R8M9pRzAjimai5YUjq1fdnza19S5JIWZdOA/exec?o=1"><b>Organizo una salida</b><span>Entrada con tu correo y un código</span></a>
+<a class="p" data-q="socio" href="https://komandobokete.github.io/socios/"><b>Soy socio</b><span>Mis datos, salidas, cuevas y material. También si organizas una salida</span></a>
 <a class="p" data-q="junta" href="https://komandobokete.github.io/komandobokete/"><b>Soy de la Junta</b><span>Gestión del club</span></a>
 </div>
 <div id="yendo" hidden><p role="status" id="t"></p><button type="button" id="otra">Entrar de otra forma</button></div>
@@ -33,7 +32,7 @@ button{font:inherit;color:#fafaf9;background:none;border:1px solid #a8a29e;borde
 // Recuerda en este aparato por dónde entró cada uno. No guarda ningún dato personal ni la clave.
 // Lleva a las portadas de siempre: la app solo guarda la sesión cuando se abre desde ellas.
 (function(){
-  var K='kb_entrada',N={socio:'la zona de socios',organiza:'tu salida',junta:'la app de la Junta'},reloj;
+  var K='kb_entrada',N={socio:'la zona de socios',junta:'la app de la Junta'},reloj;
   var $=function(i){return document.getElementById(i);};
   function lee(){try{return localStorage.getItem(K);}catch(e){return null;}}
   function elige(){clearTimeout(reloj);$('yendo').hidden=true;$('elige').hidden=false;}
