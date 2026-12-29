@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Declaración de participación · Komando Bokete</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1c1917">
+<meta property="og:title" content="Declaración de participación">
+<meta property="og:description" content="Fírmala desde el móvil antes de la salida.">
+<meta property="og:site_name" content="Komando Bokete">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1eyJjNmcHrm3ZxEBxrWmmNbLIXJNUwcst=s300">
+<style>body{margin:0;min-height:100vh;background:#1c1917;color:#fafaf9;font:19px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}p{padding:0 24px}a{color:#fbbf24}</style>
+</head><body><p id="p">Abriendo…</p>
+<noscript><p>Activa JavaScript en el navegador para abrir este enlace.</p></noscript>
+<!-- La clave va detrás de # para que no llegue al servidor de esta web. -->
+<script>
+(function () {
+  var p = document.getElementById('p');
+  function abre() {
+    var k = location.hash.slice(1), u = '';
+    // 22 caracteres: el identificador de siempre (36), escrito más corto
+    if (/^[\w-]{21}[AQgw]$/.test(k)) {
+      var b = atob(k.replace(/-/g, '+').replace(/_/g, '/') + '=='), x = '';
+      for (var i = 0; i < 16; i++) x += ('0' + b.charCodeAt(i).toString(16)).slice(-2);
+      u = 'https://script.google.com/a/~/macros/s/AKfycbxDuHGss5e1ylm5Ep1Ytz-Zd65-_QmEK0sV_FSI62oa_46Jvho-KLYFtcc4r5jvUtXgOQ/exec?s=' + x.replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
+    }
+    if (!u) { p.textContent = 'El enlace está incompleto. Pide que te lo manden otra vez.'; return; }
+    p.innerHTML = 'Abriendo la declaración…<br><a>Entrar</a>';
+    p.querySelector('a').href = u;
+    location.replace(u);
+  }
+  window.addEventListener('hashchange', abre);
+  abre();
+})();
+</script>
+</body></html>
