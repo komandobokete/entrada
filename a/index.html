@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Me apunto · Komando Bokete</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1c1917">
+<meta property="og:title" content="Me apunto">
+<meta property="og:description" content="Apúntate a la salida del club con tu DNI.">
+<meta property="og:site_name" content="Komando Bokete">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1eyJjNmcHrm3ZxEBxrWmmNbLIXJNUwcst=s300">
+<style>body{margin:0;min-height:100vh;background:#1c1917;color:#fafaf9;font:19px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}p{padding:0 24px}a{color:#fbbf24}</style>
+</head><body><p id="p">Abriendo…</p>
+<noscript><p>Activa JavaScript en el navegador para abrir este enlace.</p></noscript>
+<!-- La clave va detrás de # para que no llegue al servidor de esta web. -->
+<script>
+(function () {
+  var p = document.getElementById('p');
+  function abre() {
+    var k = location.hash.slice(1), u = '';
+    if (/^[A-Za-z0-9]{12}$/.test(k)) u = 'https://script.google.com/a/~/macros/s/AKfycbwF3FX9dQ47YCMdkYhQ_r77X5Ixo4udh49R8M9pRzAjimai5YUjq1fdnza19S5JIWZdOA/exec?a=' + k;
+    if (!u) { p.textContent = 'El enlace está incompleto. Pide que te lo manden otra vez.'; return; }
+    p.innerHTML = 'Abriendo la salida…<br><a>Entrar</a>';
+    p.querySelector('a').href = u;
+    location.replace(u);
+  }
+  window.addEventListener('hashchange', abre);
+  abre();
+})();
+</script>
+</body></html>
